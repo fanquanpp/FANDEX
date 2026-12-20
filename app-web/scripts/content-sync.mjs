@@ -16,7 +16,7 @@ const REBUILD_MODE = process.argv.includes('--rebuild');
 
 const FOLDER_RE = /^(\d{1,3})-([a-z][a-z0-9-]*)$/;
 const BARE_FOLDER_RE = /^([a-z][a-z0-9-]*)$/;
-const DOC_PREFIX_RE = /^(\d{1,3})-/;
+const DOC_PREFIX_RE = /^(\d+)-/;
 
 const STANDARD_FIELDS = [
   'order', 'title', 'module', 'category', 'difficulty',
@@ -84,10 +84,10 @@ function dumpScalar(v) {
   return t;
 }
 
-// git-dates 缓存（第 2 期 S1）：唯一真源在仓库根 node_modules/.cache/fandex-data/content-sync/v1/，
+// git-dates 缓存（第 2 期 S1）：唯一真源在仓库根 node_modules/.cache/fandex-data/content-sync/v2/，
 // 存 { headAtBuild: 完整 HEAD hash, map: { path: date } }。内容派生键 + 祖先校验，不依赖 mtime。
 const GIT_DATES_PRODUCT = 'content-sync';
-const GIT_DATES_SCHEMA_VERSION = 1;
+const GIT_DATES_SCHEMA_VERSION = 2;
 
 function gitHeadHash() {
   try {
@@ -101,7 +101,12 @@ function gitHeadHash() {
 }
 
 function runGitLog(rangeArgs) {
-  return execFileSync('git', ['log', '--pretty=format:@%cs', '--name-only', ...rangeArgs], {
+  // 仅同步 updated 的提交不能再次推进文档日期。--name-only 不应用 -I，需读取 --numstat。
+  const dateLine = "^updated: ['\"]?[0-9]{4}-[0-9]{2}-[0-9]{2}['\"]?$";
+  return execFileSync('git', [
+    '-c', 'core.quotePath=false', 'log', '--no-renames', '--pretty=format:@%cs',
+    '--numstat', '-I', dateLine, ...rangeArgs, '--', 'cnt-content/full/',
+  ], {
     cwd: ROOT, encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024,
   });
 }
@@ -114,7 +119,8 @@ function parseLogFirstSeen(out) {
     const t = line.trim();
     if (!t) continue;
     if (t.startsWith('@')) { currentDate = t.slice(1); continue; }
-    if (currentDate && !map.has(t)) map.set(t, currentDate);
+    const path = t.split('\t')[2];
+    if (currentDate && path && !map.has(path)) map.set(path, currentDate);
   }
   return map;
 }

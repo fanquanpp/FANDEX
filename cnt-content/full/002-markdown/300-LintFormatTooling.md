@@ -6,7 +6,7 @@ module: 'markdown'
 category: 工具链
 difficulty: intermediate
 author: fanquanpp
-updated: '2026-11-16'
+updated: '2026-11-17'
 related:
   - 'markdown/010-SyntaxGuide'
   - 'markdown/330-PRCollaboration'

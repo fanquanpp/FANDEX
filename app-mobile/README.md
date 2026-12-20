@@ -33,7 +33,8 @@
 内容唯一源为仓库根 `cnt-content/full/` 与 `shd-shared/metadata/`。改动内容后执行：
 
 ```bash
-node app-mobile/scripts/generate-content.mjs
+pnpm install --frozen-lockfile
+pnpm sync:mobile
 ```
 
 产出 `app-mobile/assets/`（docs 全量 / metadata / syntax-data / version.json），数据契约与 Kotlin 版一致。

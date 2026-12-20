@@ -6,7 +6,7 @@ category: 云与基础设施
 difficulty: intermediate
 description: TCP/IP 协议栈、DNS/HTTP/HTTPS、防火墙、SSL/TLS、SSH 安全与网络故障排查。
 author: fanquanpp
-updated: '2026-11-17'
+updated: '2026-12-20'
 related:
   - 'devops/010-OverviewLinuxBasics'
   - 'devops/050-ContainerDocker'
@@ -468,4 +468,3 @@ docker port web                                                   # 看端口映
 - 防火墙三件套（iptables/firewalld/ufw）遮住命令块后，各自说一条"开放 80/443 并永久生效"的写法；firewalld 为什么必须 `--reload`？
 - 容器互访：为什么默认 bridge 里 `ping 容器名` 不通、自定义网络里通？说不出机制就回 8.4。
 - SSH 加固清单默写：sshd_config 至少改哪四项才能做到"仅密钥登录、禁 root"？
-

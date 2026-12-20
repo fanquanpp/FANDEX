@@ -6,7 +6,7 @@ category: 前端技术
 difficulty: advanced
 description: 构建类型安全的表单验证系统
 author: fanquanpp
-updated: '2026-11-16'
+updated: '2026-11-17'
 related:
   - 'typescript/580-TypeSafeStateManagement'
   - 'typescript/570-TypeSafeAPIClient'

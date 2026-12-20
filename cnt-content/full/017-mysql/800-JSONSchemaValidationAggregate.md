@@ -6,7 +6,7 @@ category: 数据库
 difficulty: advanced
 description: MySQL JSON模式验证与JSON聚合函数：JSON_SCHEMA_VALID、JSON_ARRAYAGG、JSON_OBJECTAGG
 author: fanquanpp
-updated: '2026-11-17'
+updated: '2026-12-20'
 related:
   - 'mysql/820-MySQL9NewFeatures'
   - 'mysql/830-VectorType'
@@ -346,4 +346,3 @@ JSON_SCHEMA_VALID 返回 1/0，放进 CHECK 约束后在严格模式下让非法
 4. 概念自问：JSON 列上做 GROUP BY/HAVING 与普通列有什么额外成本？"预计算生成列"怎么救？
 
 参考答案（先自己答，再对照）：每次分组都要对每行做 JSON 解析与路径提取（`$` 解析是 CPU 密集操作），没有索引可用、无法走覆盖索引——大表上聚合就是全表解析风暴。救法：把高频聚合的路径物化成生成列（`GENERATED ALWAYS AS (ext->'$.city') STORED`），对生成列建索引后，GROUP BY/HAVING 走的就是普通索引列的路径——解析一次、建索引、处处快。
-
