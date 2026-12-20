@@ -111,3 +111,9 @@ overrides:
   # id 计数器，CodeMirror 语法高亮按 id 取 prop 时撞号取回错误值，
   # 触发 playground 编辑器 "tags is not iterable" 崩溃
   '@lezer/common': 1.5.3
+
+# astro2tsx 的 WASM 装载器需与它的 @emnapi/core 1.x 使用同代运行库。
+packageExtensions:
+  '@astrojs/astro2tsx@0.1.3':
+    dependencies:
+      '@emnapi/runtime': 1.11.3
