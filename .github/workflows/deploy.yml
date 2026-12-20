@@ -82,10 +82,12 @@ jobs:
         run: pnpm -C app-web audit --prod --audit-level high --ignore-unfixable
 
       - name: Sync content (auto-complete frontmatter & module registry)
-        run: pnpm --filter @fandex/web sync
+        run: |
+          pnpm sync
+          node app-web/scripts/content-sync.mjs --check
 
       - name: Content audit (block on HIGH severity issues)
-        run: pnpm --filter @fandex/web exec node scripts/content-audit.mjs
+        run: pnpm --filter @fandex/web audit:content
 
       - name: Generate build stats baseline
         run: pnpm --filter @fandex/web exec node scripts/build-stats.mjs
