@@ -1,7 +1,7 @@
 
 // 数据产物缓存基座（第 2 期 S1）。
 //
-// 目录约定（见 .workflow-tmp/pipeline-spec.md 第 2/3/4 节）：
+// 目录约定：
 //   仓库根/node_modules/.cache/fandex-data/<product>/v<schemaVersion>/
 //     payload.json   产物 envelope（含 payload，可据此重建发布通道）
 //     manifest.json  { product, schemaVersion, inputsHash, writtenAt }
