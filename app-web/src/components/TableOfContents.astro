@@ -317,7 +317,15 @@ function displayTocText(text: string): string {
     });
   }
 
-  function initTocHighlight(): void {
+  let rafScrollId: number | null = null;
+  let boundLink: HTMLAnchorElement | null = null;
+
+  function clearTocHighlight(): void {
+    boundLink = null;
+    if (rafScrollId !== null) {
+      cancelAnimationFrame(rafScrollId);
+      rafScrollId = null;
+    }
     // 先清理上一页遗留的 observer 与滚动监听，即使本页无目录也要断开，
     // 否则旧 observer 会继续引用已分离的标题节点造成泄漏
     if (prevObserver) {
@@ -329,9 +337,14 @@ function displayTocText(text: string): string {
       prevScrollContainer = null;
       prevScrollHandler = null;
     }
+  }
 
+  function initTocHighlight(): void {
     const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.fndx-toc__link[data-toc-slug]');
+    if (boundLink && boundLink === tocLinks[0]) return;
+    clearTocHighlight();
     if (tocLinks.length === 0) return;
+    boundLink = tocLinks[0] ?? null;
 
     const tocAside = document.querySelector<HTMLElement>('.fndx-toc');
     const config = tocAside ? readScrollConfig(tocAside) : { container: '#app-main', offset: 80 };
@@ -418,7 +431,6 @@ function displayTocText(text: string): string {
     // 短结尾章节的标题可能永远进不了 IntersectionObserver 的判定带
     if (headingElements.length > 0) {
       const lastSlug = headingElements[headingElements.length - 1]!.id;
-      let rafScrollId: number | null = null;
       const onScroll = (): void => {
         if (rafScrollId !== null) return;
         rafScrollId = requestAnimationFrame(() => {
@@ -524,6 +536,7 @@ function displayTocText(text: string): string {
     });
   }
 
+  document.addEventListener('astro:before-swap', clearTocHighlight);
   initTocHighlight();
   document.addEventListener('astro:page-load', initTocHighlight);
 </script>

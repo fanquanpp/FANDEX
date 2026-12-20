@@ -804,7 +804,7 @@ export function mountLetterGlitch(host: HTMLElement): FxDispose {
 
   const frame = (now: number) => {
     raf = 0;
-    if (!visible || document.hidden) return;
+    if (!alive || !visible || document.hidden) return;
     const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
     last = now;
     clock += dt;
@@ -874,7 +874,7 @@ export function mountLetterGlitch(host: HTMLElement): FxDispose {
   };
 
   function wake() {
-    if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    if (alive && !raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
   const resize = () => {
@@ -903,11 +903,13 @@ export function mountLetterGlitch(host: HTMLElement): FxDispose {
   };
 
   const onPointerMove = (event: PointerEvent) => {
+    if (!visible || document.hidden) return;
     locate(event);
     wake();
   };
 
   const onPointerDown = (event: PointerEvent) => {
+    if (!visible || document.hidden) return;
     locate(event);
     if (!pointer.inside || options.clickEffect === 'none' || !count) return;
     spawnBurst(pointer.x, pointer.y);
@@ -937,7 +939,13 @@ export function mountLetterGlitch(host: HTMLElement): FxDispose {
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
   const intersection = new IntersectionObserver((entries) => {
-    visible = entries.some((entry) => entry.isIntersecting);
+    const latest = entries.at(-1);
+    if (!latest) return;
+    visible = latest.isIntersecting;
+    if (!visible) {
+      pointer.inside = false;
+      pointer.fresh = true;
+    }
     if (visible) {
       last = 0;
       wake();
