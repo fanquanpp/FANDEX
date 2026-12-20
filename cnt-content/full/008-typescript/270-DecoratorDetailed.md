@@ -6,7 +6,7 @@ category: 前端技术
 difficulty: advanced
 description: TypeScript装饰器与元编程
 author: fanquanpp
-updated: '2026-11-16'
+updated: '2026-11-17'
 related:
   - 'typescript/090-ClassMembersAndModifiers'
   - 'typescript/470-MappedTypeAdvanced'
