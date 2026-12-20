@@ -6,7 +6,7 @@ category: 工具链
 difficulty: beginner
 description: 以问题驱动方式讲解 Git 合并冲突的产生原理、冲突标记解读、完整解决流程与预防策略，覆盖 merge/rebase/cherry-pick 冲突场景，适合零基础学习者。
 author: fanquanpp
-updated: '2026-11-17'
+updated: '2026-12-20'
 related: []
 prerequisites: []
 ---
@@ -263,8 +263,8 @@ git merge-base main feature
 **参考实现**（先自己写完再看）：
 
 ```text
-<<<<<<< HEAD 到 ======= 之间：当前分支（我方）的改动
-======= 到 >>>>>>> 分支名 之间：被合并进来一方（对方）的改动
+从 <<<<<<< HEAD 到 ======= 之间：当前分支（我方）的改动
+从 ======= 到 >>>>>>> 分支名 之间：被合并进来一方（对方）的改动
 ```
 
 ```bash

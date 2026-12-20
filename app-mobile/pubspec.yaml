@@ -36,8 +36,10 @@ flutter:
     - assets/shaders/
     - assets/version.json
     # BEGIN content-assets (generate-content.mjs 维护，勿手改)
+    - assets/docs/ai-llm/
     - assets/docs/algorithm/
     - assets/docs/astro/
+    - assets/docs/bigdata/
     - assets/docs/c/
     - assets/docs/cloud-computing/
     - assets/docs/cpp/

@@ -6,7 +6,7 @@ category: 云与基础设施
 difficulty: intermediate
 description: 容器原理、Docker 架构、镜像构建、多阶段构建、Docker Compose 与镜像优化。
 author: fanquanpp
-updated: '2026-11-17'
+updated: '2026-12-20'
 related:
   - 'devops/010-OverviewLinuxBasics'
   - 'devops/040-NetworkSecurity'
@@ -459,4 +459,3 @@ cp harbor.yml.tmpl harbor.yml
 - Compose 里 `depends_on` 的 `condition: service_healthy` 解决什么问题？只写 `depends_on: [db]` 会踩什么坑？（提示：起来不等于就绪）
 - 说出三次镜像瘦身动作：基础镜像换什么、构建与运行怎么分离、上下文里什么不该进——每条对应 5.1 表格的一行。
 - `docker ps` 看不到你想看的容器时，第一反应加哪个参数？容器退出了，第一条排查命令是什么？
-

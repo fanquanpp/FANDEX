@@ -6,7 +6,7 @@ category: 前端技术
 difficulty: intermediate
 description: CommonJS、ES Modules 与模块打包工具。
 author: fanquanpp
-updated: '2026-11-17'
+updated: '2026-12-20'
 related:
   - 'javascript/410-DOMOperationEvent'
   - 'javascript/600-NewFeatureAdoptionStrategy'
@@ -2220,7 +2220,7 @@ console.log(loader.require('./main.js')); // 3
 
 1. 不看表格，说出 CJS 与 ESM 的三条本质差异：加载时机、导出绑定（值的拷贝还是活的绑定）、可 tree-shaking 的原因；
 2. 写出 ESM 的最小骨架：`lib.mjs` 导出一个函数、`main.mjs` 导入并调用；再把 `main.mjs` 改成 CJS 文件用 `require` 引入——需要什么 Node 版本与什么前提；
-3. 循环依赖 `a.js ↔ b.js` 在 CJS 与 ESM 下分别发生什么？为什么 ESM 的函数声明循环引用通常能跑通；
+3. 循环依赖 `a.js → b.js → a.js` 在 CJS 与 ESM 下分别发生什么？为什么 ESM 的函数声明循环引用通常能跑通；
 4. `package.json` 的 `exports` 字段解决什么问题？写出「入口指向 `./dist/index.js`、类型文件指向 `./dist/index.d.ts`」的最小配置；
 5. 判断题：`import()` 动态导入可以放在 `if` 里、说明符可以是变量——静态 `import` 可以吗？
 

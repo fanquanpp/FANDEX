@@ -26,7 +26,7 @@ FANDEX/
 ├── app-mobile/           # 移动端（Flutter，iOS + Android 双端）
 ├── cnt-content/          # 内容层：full/ 教学笔记、syntax/ 语法速查素材
 ├── shd-shared/           # 共享层：设计令牌、模块元数据、图标资产
-├── docs/                 # 课程地图与历史审计记录
+├── docs/                 # 课程地图（curriculum/）
 └── scripts/              # 仓库级脚本（release.mjs 一键发版）
 ```
 
@@ -46,10 +46,11 @@ FANDEX/
 学习内容本身不需要任何环境——直接访问网页或安装应用即可。本地开发：
 
 ```bash
-# 环境：Node.js >= 22，pnpm >= 10（版本见根 package.json 的 packageManager）
+# 环境：Node.js >= 22，pnpm >= 11（版本见根 package.json 的 packageManager）
 git clone https://github.com/fanquanpp/FANDEX.git
 cd FANDEX && pnpm install --frozen-lockfile
 
+pnpm sync:mobile    # 同步内容、语法速查和 Flutter 离线资产
 pnpm dev:web        # 网页端开发服务器（content-sync + tokens-drift 门禁 + astro dev）
 pnpm build:web      # 完整构建（mermaid 预渲染 + 内容同步 + tokens-drift 门禁 + 静态构建
                     # + katex 字体裁剪 + 搜索索引）
