@@ -22,16 +22,19 @@ function bindCount(el: HTMLElement): FxDispose {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
 
   el.textContent = '0';
+  let displayed = 0;
   let frameId = 0;
   let timerId = 0;
 
   const tick = (now: number): void => {
-    const progress = Math.min((now - startAt) / DURATION_MS, 1);
-    el.textContent = String(Math.round(easeOutExpo(progress) * target));
+    const progress = Math.max(0, Math.min((now - startAt) / DURATION_MS, 1));
+    const value = Math.round(easeOutExpo(progress) * target);
+    if (displayed !== value) {
+      displayed = value;
+      el.textContent = String(value);
+    }
     if (progress < 1) {
       frameId = requestAnimationFrame(tick);
-    } else {
-      el.textContent = String(target);
     }
   };
   const startAt = performance.now() + START_DELAY_MS;
@@ -50,5 +53,9 @@ function bindCount(el: HTMLElement): FxDispose {
 export function mountCountUp(el: HTMLElement): FxDispose {
   if (el.dataset.fxBound === 'true') return () => {};
   el.dataset.fxBound = 'true';
-  return bindCount(el);
+  const dispose = bindCount(el);
+  return () => {
+    dispose();
+    delete el.dataset.fxBound;
+  };
 }

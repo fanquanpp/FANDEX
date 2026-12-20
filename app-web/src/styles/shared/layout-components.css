@@ -1365,9 +1365,11 @@
 
   .fndx-reading-progress__bar {
     height: 100%;
-    width: 0;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
     background-image: var(--reading-progress-gradient);
-    transition: width var(--motion-duration-instant) linear;
+    transition: transform var(--motion-duration-instant) linear;
     border-radius: 0 2px 2px 0;
   }
 
