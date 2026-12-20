@@ -99,13 +99,19 @@ allowBuilds:
 strictDepBuilds: false
 
 overrides:
-  brace-expansion: ^5.0.8
+  brace-expansion: ^5.0.12
+  'cross-spawn@7': ^7.1.1
+  'undici@8': ^8.12.2
+  'minimatch@11': ^11.0.10
+  'css-what@7': ^8.1.0
+  'katex@0.16': ^0.18.10
+  'semver@6': ^6.3.2
   'js-yaml@4': ^4.3.2
   'svgo@4': ^4.1.0
   'nanoid@3': ^3.3.18
-  'smol-toml@1': ^1.7.1
+  'smol-toml@1': ^1.9.0
   'postcss@8': ^8.5.23
-  'fast-uri@3': ^3.1.6
+  'fast-uri@3': ^3.1.9
   'lodash-es': ^4.18.1
   # 单一 @lezer/common：NodeProp 按自增 id 索引存储，重复安装会产生两套
   # id 计数器，CodeMirror 语法高亮按 id 取 prop 时撞号取回错误值，
